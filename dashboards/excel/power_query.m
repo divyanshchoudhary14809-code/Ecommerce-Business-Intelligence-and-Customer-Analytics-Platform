@@ -1,7 +1,25 @@
-// Power Query (Advanced Editor). Change the path.
+// Power Query template. Change OlistFolder to your extracted data/raw directory.
 let
-  Source = Csv.Document(File.Contents("C:\project\data\raw\olist_orders_dataset.csv"), [Delimiter=",", Encoding=65001]),
-  Head = Table.PromoteHeaders(Source),
-  Typed = Table.TransformColumnTypes(Head, {{"order_purchase_timestamp", type datetime}}),
-  Kept = Table.SelectRows(Typed, each [order_status] <> "canceled" and [order_status] <> "unavailable")
-in Kept
+    OlistFolder = "D:\Ecommerce-Business-Intelligence-and-Customer-Analytics-Platform\data\raw\",
+    Source = Csv.Document(
+        File.Contents(OlistFolder & "olist_orders_dataset.csv"),
+        [Delimiter = ",", Encoding = 65001, QuoteStyle = QuoteStyle.Csv]
+    ),
+    PromotedHeaders = Table.PromoteHeaders(Source, [PromoteAllScalars = true]),
+    ChangedTypes = Table.TransformColumnTypes(
+        PromotedHeaders,
+        {
+            {"order_id", type text},
+            {"customer_id", type text},
+            {"order_status", type text},
+            {"order_purchase_timestamp", type datetime},
+            {"order_delivered_customer_date", type datetime},
+            {"order_estimated_delivery_date", type datetime}
+        }
+    ),
+    EligibleOrders = Table.SelectRows(
+        ChangedTypes,
+        each [order_status] <> "canceled" and [order_status] <> "unavailable"
+    )
+in
+    EligibleOrders

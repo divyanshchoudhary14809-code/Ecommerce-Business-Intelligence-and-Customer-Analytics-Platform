@@ -1,5 +1,11 @@
 __pycache__/
+*.py[cod]
 .venv/
-data/raw/*
+venv/
+.env
+.ipynb_checkpoints/
+.streamlit/secrets.toml
 data/processed/*
 models/*
+.DS_Store
+Thumbs.db
