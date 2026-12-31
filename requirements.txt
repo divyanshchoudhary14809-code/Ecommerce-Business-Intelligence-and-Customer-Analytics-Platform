@@ -1,0 +1,15 @@
+pandas
+numpy
+scipy
+scikit-learn
+streamlit
+plotly
+pymongo
+matplotlib
+seaborn
+nltk
+jupyter
+openpyxl
+joblib
+sqlalchemy
+pymysql
