@@ -1,0 +1,2 @@
+# Ecommerce-Business-Intelligence-and-Customer-Analytics-Platform
+An end-to-end E-Commerce Data Analytics and AI platform that transforms shopping data into actionable business insights using Python, SQL, Excel, Power BI, Tableau, Statistics, Machine Learning, NLP and Streamlit. Explore sales performance, customer behaviour, product trends, customer segmentation, purchase patterns and predictive analytics through interactive dashboards and analytical models.
